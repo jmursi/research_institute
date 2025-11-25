@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAARI - East Africa Applied Research Institute</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .slides-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #fdbb2d;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #b21f1f;
+            font-size: 2rem;
+            margin: 25px 0 15px;
+        }
+        
+        h3 {
+            color: #1a2a6c;
+            font-size: 1.5rem;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #b21f1f;
+            text-align: center;
+            margin: 10px 0 30px;
+            font-style: italic;
+        }
+        
+        .mission-vision {
+            background: #f5f5f5;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #1a2a6c;
+        }
+        
+        .pillar {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #fdbb2d;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .team-member {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #1a2a6c;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 50px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fdbb2d;
+            border: 3px solid #1a2a6c;
+        }
+        
+        .year {
+            font-weight: bold;
+            color: #b21f1f;
+            font-size: 1.2rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #fdbb2d33, #fdbb2d33);
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .prototype-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .prototype-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #1a2a6c;
+            transition: transform 0.3s ease;
+        }
+        
+        .prototype-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .prototype-name {
+            color: #1a2a6c;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .prototype-name::before {
+            content: "▶";
+            color: #fdbb2d;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .prototype-status {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .prototype-features {
+            list-style-type: none;
+            margin-left: 0;
+        }
+        
+        .prototype-features li {
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .prototype-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .prototype-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container">
+        <!-- Title Slide -->
+        <div class="slide" style="animation-delay: 0.2s;">
+            <h1>East Africa Applied Research Institute</h1>
+            <div class="tagline">Turning African AI research into real-world solutions</div>
+            <div class="mission-vision">
+                <h2>Mission</h2>
+                <p>Bridge the gap between AI research and practical applications for African businesses and communities.</p>
+                
+                <h2>Vision</h2>
+                <p>Become East Africa's leading AI R&D hub, solving local challenges in finance, agriculture, and education.</p>
+            </div>
+        </div>
+        
+        <!-- The Problem -->
+        <div class="slide" style="animation-delay: 0.4s;">
+            <h1>The Challenge</h1>
+            <p>Africa has immense AI talent, but faces critical barriers:</p>
+            <ul>
+                <li><span class="highlight">Fragmented research ecosystem</span> with limited infrastructure</li>
+                <li><span class="highlight">Global AI tools don't fit</span> East Africa's unique financial landscape</li>
+                <li><span class="highlight">Manual processes dominate</span> audit, compliance, and financial workflows</li>
+                <li><span class="highlight">No localized AI governance</span> frameworks for safe deployment</li>
+            </ul>
+            
+            <h2>The Opportunity</h2>
+            <p>Build AI that understands M-Pesa economies, multi-donor funding, and local business contexts.</p>
+        </div>
+        
+        <!-- Our Solution -->
+        <div class="slide" style="animation-delay: 0.6s;">
+            <h1>Our Approach</h1>
+            <p>EAARI connects cutting-edge research with real-world deployment through:</p>
+            
+            <div class="pillar">
+                <h3>Research → Engineering → Deployment Cycle</h3>
+                <p>Continuous feedback loop ensuring scientific insights become practical solutions.</p>
+            </div>
+            
+            <div class="pillar">
+                <h3>Five Core Research Pillars</h3>
+                <p>Advanced NLP • Spatial Intelligence • Nested Learning • FinTech AI • Responsible AI</p>
+            </div>
+            
+            <div class="pillar">
+                <h3>Localized Solutions</h3>
+                <p>AI built for East Africa's specific financial, agricultural, and educational needs.</p>
+            </div>
+        </div>
+        
+        <!-- Existing Prototypes -->
+        <div class="slide" style="animation-delay: 0.8s;">
+            <h1>Working Prototypes</h1>
+            <p>EAARI has already developed functional AI solutions demonstrating our approach:</p>
+            
+            <div class="prototype-grid">
+                <div class="prototype-card">
+                    <div class="prototype-name">TathminiAI</div>
+                    <div class="prototype-status">ACTIVE DEVELOPMENT</div>
+                    <p>A complete AI audit platform designed specifically for the Kenyan audit landscape.</p>
+                    <ul class="prototype-features">
+                        <li>Understands M-Pesa transactions and SACCO operations</li>
+                        <li>Processes NGO grants and multi-donor funding</li>
+                        <li>Aligns with Kenya's chart of accounts</li>
+                        <li>Turns unstructured data into actionable audit evidence</li>
+                        <li>Automates compliance mapping (IFRS & IPSAS)</li>
+                    </ul>
+                </div>
+                
+                <div class="prototype-card">
+                    <div class="prototype-name">FinLingo</div>
+                    <div class="prototype-status">FUNCTIONAL PROTOTYPE</div>
+                    <p>Financial literacy and language processing solution for East African contexts.</p>
+                    <ul class="prototype-features">
+                        <li>Simplifies complex financial concepts</li>
+                        <li>Multilingual support for local languages</li>
+                        <li>Context-aware financial explanations</li>
+                        <li>Educational modules for SMEs and individuals</li>
+                    </ul>
+                </div>
+                
+                <div class="prototype-card">
+                    <div class="prototype-name">FinTech Lexicon Model</div>
+                    <div class="prototype-status">RESEARCH PROTOTYPE</div>
+                    <p>Specialized NLP model understanding East African financial terminology.</p>
+                    <ul class="prototype-features">
+                        <li>Maps local financial jargon to formal concepts</li>
+                        <li>Supports Swahili-English financial code-switching</li>
+                        <li>Contextual understanding of informal finance terms</li>
+                        <li>Integration capability with existing financial systems</li>
+                    </ul>
+                </div>
+                
+                <div class="prototype-card">
+                    <div class="prototype-name">Scam Detection System</div>
+                    <div class="prototype-status">PILOT DEPLOYMENT</div>
+                    <p>AI-powered detection of financial scams targeting Kenyan mobile money users.</p>
+                    <ul class="prototype-features">
+                        <li>Trained on corpus of Kenyan scam messages</li>
+                        <li>Real-time SMS and message analysis</li>
+                        <li>Pattern recognition for evolving scam tactics</li>
+                        <li>Integration with mobile banking platforms</li>
+                        <li>Multi-channel alert system for users</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Research Focus -->
+        <div class="slide" style="animation-delay: 1s;">
+            <h1>Research Pillars</h1>
+            
+            <div class="pillar">
+                <h3>African NLP</h3>
+                <p>Low-resource language models for financial and legal contexts</p>
+            </div>
+            
+            <div class="pillar">
+                <h3>Spatial Intelligence</h3>
+                <p>Geospatial AI for agriculture, climate, and urban planning</p>
+            </div>
+            
+            <div class="pillar">
+                <h3>Nested Learning</h3>
+                <p>AI for complex, layered datasets in financial systems</p>
+            </div>
+            
+            <div class="pillar">
+                <h3>FinTech & Audit AI</h3>
+                <p>Automation for compliance, fraud detection, financial modeling</p>
+            </div>
+            
+            <div class="pillar">
+                <h3>Responsible AI</h3>
+                <p>Localized governance frameworks and ethical deployment</p>
+            </div>
+        </div>
+        
+        <!-- Team -->
+        <div class="slide" style="animation-delay: 1.2s;">
+            <h1>Our Team</h1>
+            <div class="team-grid">
+                <div class="team-member">
+                    <h3>Research Leads</h3>
+                    <p>Dr. Japheth Mursi<br>Dr. Junior Vela</p>
+                </div>
+                <div class="team-member">
+                    <h3>Product Engineering</h3>
+                    <p>Alex Mwera<br>Davis Ngetich</p>
+                </div>
+                <div class="team-member">
+                    <h3>Business Development</h3>
+                    <p>Naomi Bukusu</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;">Combining deep scientific expertise with engineering excellence and market knowledge.</p>
+        </div>
+        
+        <!-- Impact -->
+        <div class="slide" style="animation-delay: 1.4s;">
+            <h1>Expected Impact</h1>
+            
+            <h2>Economic</h2>
+            <ul>
+                <li>Reduce audit costs by up to 60%</li>
+                <li>Enhanced fraud detection for SMEs & SACCOs</li>
+                <li>Create new AI-driven businesses</li>
+            </ul>
+            
+            <h2>Scientific</h2>
+            <ul>
+                <li>Africa-originated foundational research</li>
+                <li>Open datasets and benchmarks</li>
+                <li>Position Kenya as advanced AI hub</li>
+            </ul>
+            
+            <h2>Social & Governance</h2>
+            <ul>
+                <li>Strengthened transparency and accountability</li>
+                <li>Safe, ethical AI deployment</li>
+                <li>Workforce development programs</li>
+            </ul>
+        </div>
+        
+        <!-- Timeline -->
+        <div class="slide" style="animation-delay: 1.6s;">
+            <h1>Roadmap</h1>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">2026</div>
+                    <p>Institute launch • Build research teams • Initial datasets • Prototype AI systems</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2027</div>
+                    <p>Audit automation engine • Multilingual NLP models • Early partner deployments</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2028</div>
+                    <p>Enterprise-scale systems • Multi-sector expansion • International collaborations</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Business Model -->
+        <div class="slide" style="animation-delay: 1.8s;">
+            <h1>Sustainability Model</h1>
+            <p>Hybrid revenue streams supporting continuous research → product → revenue cycle:</p>
+            <ul>
+                <li><span class="highlight">AI product deployments</span> and enterprise subscriptions</li>
+                <li><span class="highlight">Licensing</span> of proprietary models and APIs</li>
+                <li><span class="highlight">Corporate innovation</span> partnerships</li>
+                <li><span class="highlight">Research grants</span> and philanthropic support</li>
+                <li><span class="highlight">Government funding</span> and academic collaborations</li>
+            </ul>
+        </div>
+        
+        <!-- Conclusion -->
+        <div class="slide" style="animation-delay: 2s;">
+            <h1>Transforming East Africa Through AI</h1>
+            <p>EAARI will bridge the gap between world-class AI research and practical solutions for African challenges.</p>
+            
+            <div class="mission-vision">
+                <h2>Our Promise</h2>
+                <p>Make East Africa a global contributor to AI knowledge, innovation, and societal transformation.</p>
+            </div>
+            
+            <div class="footer">
+                <p>East Africa Applied Research Institute (EAARI) • Turning African AI research into real-world solutions</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.slide').forEach(slide => {
+                observer.observe(slide);
+            });
+        });
+    </script>
+</body>
+</html>
